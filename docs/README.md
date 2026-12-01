@@ -1,33 +1,44 @@
+<div class="forcesos-home">
+  <div class="forcesos-home__brand">
+    <img src="./assets/banner.svg" alt="ForceSOS">
+    <img src="./assets/Geotrack%20Solutions.png" alt="Geotrack Solutions">
+  </div>
+</div>
 
-![Logo](./assets/banner.svg) <img src="./assets/Geotrack%20Solutions.png" alt="Geotrack" style="float:right; width:200px;" />
-## __Comunicando con el Api__
+<a id="integración-de-datos-con-forcesos"></a>
 
-El Api ha sido desarrollado bajo la alquitectura **R**epresentational **S**tate **T**ransfer (REST) que es un protocolo basado en HTTP 1.1. Para utilizar este Api utilice el lenguaje de programación con el que se sienta familiarizado.
+# Autogestión de datos para clientes corporativos
 
-Las acciones que provee el servicio web están definidas en un archivo WSDL. Para 
-conectarse al servicio debe de conocer la URL de este, la cual será provista por el 
-personal técnico de Geotrack Solutions.
+ForceSOS es la plataforma de gestión de servicios de Geotrack Solutions. Con esta guía, su organización puede elegir cómo consultar y actualizar directamente los datos de sus clientes o afiliados y sus contratos.
 
-Los datos para enviar al servicio deben de ponerse en el cuerpo del mensaje.
+<div class="forcesos-home forcesos-home__timing">
+  <p><strong>Activación inmediata</strong><br>Al activar a un cliente mediante una operación individual de la API REST.</p>
+  <p><strong>Procesamiento cada 4 horas</strong><br>El proceso de lotes se ejecuta cada cuatro horas para las cargas TXT, independientemente del canal de envío.</p>
+</div>
 
-### Seguridad
+## Elija cómo gestionar sus datos
 
-El API ForceSOS v2.0 requiere de seguridad mediante una llave única encriptada que se envía en el encabezado de la petición http. El encabezado debe definirse como *“api-token”*, el valor de esta será un hash único asignado a la entidad corporativa.
+<div class="forcesos-home forcesos-home__methods">
+  <a href="#/pages/api" class="forcesos-home__method">
+    <strong>API REST · Operaciones individuales</strong>
+    <span>Consulte o actualice un registro desde su propio sistema. Útil cuando necesita activar a un cliente en el momento.</span>
+  </a>
+  <a href="#/pages/cargaArchivoClientes" class="forcesos-home__method">
+    <strong>API REST · Carga TXT</strong>
+    <span>Automatice el envío de muchos registros desde su sistema y obtenga un identificador para dar seguimiento al lote.</span>
+  </a>
+  <a href="#/pages/manejoInfoCargaArchivo" class="forcesos-home__method">
+    <strong>Portal web · Carga TXT</strong>
+    <span>Suba un archivo desde el navegador. Práctico para cargas manuales u ocasionales, sin desarrollar una integración.</span>
+  </a>
+  <a href="#/pages/manejoInformacionSftp" class="forcesos-home__method">
+    <strong>SFTP · Transferencia TXT</strong>
+    <span>Automatice entregas periódicas y consulte en las carpetas del servidor si el archivo se procesó correctamente.</span>
+  </a>
+  <a href="#/pages/procesamientoDatosCorreo" class="forcesos-home__method">
+    <strong>Correo electrónico · Envío TXT</strong>
+    <span>Envíe el archivo desde un buzón autorizado y reciba en ese mismo buzón el resultado de la validación.</span>
+  </a>
+</div>
 
-EL API solo puede accederse a través de una conexión HTTPS.
-
-## __Operaciones del API__
-
-- [Obtener Clientes](./pages/obtenerCliente.md)
-- [Obtener cliente por contrato](./pages/obtenerClienteContrato.md)
-- [Obtener cliente por cédula, pasaporte o RUC](./pages/obtenerClienteCedulaPasaporteRUC.md)
-- [Obtener las categorías](./pages/ObtenerCategorias.md)
-- [Obtener clientes por categoría](./pages/ObtenerClienteCategoria.md)
-- [Obtener contratos por categoría](./pages/obtenerContratoCategoria.md)
-- [Crear cliente](./pages/crearCliente.md)
-- [Actualizar contrato](./pages/actulizarContrato.md)
-- [Carga de archivo de clientes](./pages/cargaArchivoClientes.md)
-- [Carga de información vía web usando un archivo TXT](./pages/manejoInfoCargaArchivo.md)
-- [Manejo de información vía SFTP](./pages/manejoInformacionSftp.md)
-- [Procesamiento de datos vía correo electrónico](./pages/procesamientoDatosCorreo.md)
-- [Reporte de procesamiento de lote de datos](./pages/reporteProcesamientolote.md)
+[Requisitos de acceso](pages/introduccion.md) · [Formato TXT](pages/formatoArchivo.md) · [Procesamiento y seguimiento de lotes](pages/procesamiento.md)

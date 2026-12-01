@@ -36,9 +36,9 @@ window.$docsify.plugins.push(function(hook, vm) {
     const footerHTML = `
       <hr class="footer-separator">
       <div class="custom-footer">
-        <div>Geotrack Solutions International, SRL ® 2025</div>
+        <div>© 2026 Geotrack Solutions International, SRL</div>
         <div>ForceSOS ™</div>
-        <div>Versión del documento: 1.11</div>
+        <div>Versión del documento: 1.12</div>
       </div>
     `;
     return html + footerHTML;
@@ -71,3 +71,108 @@ window.$docsify.plugins = [].concat(function (hook, vm) {
     }
   });
 }, window.$docsify.plugins || []);
+
+window.$docsify.plugins.push(function (hook) {
+  hook.doneEach(function () {
+    document.querySelectorAll('.api-examples').forEach(function (group, groupIndex) {
+      if (group.querySelector('[role="tablist"]')) return;
+
+      const examples = Array.from(group.querySelectorAll(':scope > details'));
+      if (!examples.length) return;
+
+      const tablist = document.createElement('div');
+      tablist.className = 'api-examples__tabs';
+      tablist.setAttribute('role', 'tablist');
+      tablist.setAttribute('aria-label', 'Lenguaje del ejemplo');
+
+      const panels = [];
+      const tabs = examples.map(function (example, index) {
+        const id = 'api-example-' + groupIndex + '-' + index;
+        const summary = example.querySelector('summary');
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.id = id + '-tab';
+        tab.textContent = summary.textContent;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', id);
+
+        const panel = document.createElement('div');
+        panel.id = id;
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.tabIndex = 0;
+        summary.remove();
+        panel.append(...example.childNodes);
+        example.replaceWith(panel);
+        panels.push(panel);
+        tablist.append(tab);
+        return tab;
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'api-examples__actions';
+      const copyButton = document.createElement('button');
+      copyButton.type = 'button';
+      copyButton.setAttribute('aria-label', 'Copiar código');
+      copyButton.title = 'Copiar código';
+      const copyIcon = document.createElement('span');
+      copyIcon.className = 'api-examples__copy-icon';
+      copyIcon.setAttribute('aria-hidden', 'true');
+      copyButton.append(copyIcon);
+      const copyStatus = document.createElement('span');
+      copyStatus.setAttribute('role', 'status');
+      actions.append(copyStatus, copyButton);
+
+      copyButton.addEventListener('click', async function () {
+        const panel = panels.find(function (candidate) {
+          return !candidate.hidden;
+        });
+        const code = panel.querySelector('pre code');
+        copyStatus.textContent = '';
+
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+        } catch {
+          if (!panel.hidden) {
+            copyStatus.textContent = 'No se pudo copiar. Seleccione el código y cópielo manualmente.';
+          }
+        }
+      });
+
+      function selectTab(index, focus) {
+        copyStatus.textContent = '';
+        tabs.forEach(function (tab, position) {
+          const selected = index === position;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[position].hidden = !selected;
+        });
+        if (focus) tabs[index].focus();
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          selectTab(index, false);
+        });
+        tab.addEventListener('keydown', function (event) {
+          const destinations = {
+            ArrowLeft: (index + tabs.length - 1) % tabs.length,
+            ArrowRight: (index + 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1
+          };
+          const destination = destinations[event.key];
+          if (!Number.isInteger(destination)) return;
+          event.preventDefault();
+          selectTab(destination, true);
+        });
+      });
+
+      const codeFrame = document.createElement('div');
+      codeFrame.className = 'api-examples__code';
+      codeFrame.append(actions, ...panels);
+      group.prepend(tablist, codeFrame);
+      selectTab(0, false);
+    });
+  });
+});
