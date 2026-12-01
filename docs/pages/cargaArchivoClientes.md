@@ -1,86 +1,135 @@
-### Carga de Archivo de Clientes
+# Carga de archivo de clientes
 
-Permite realizar la carga de un archivo TXT de clientes a través del servicio web, indicando el id de la 
-categoría a la cual pertenecen los clientes del archivo. El formato del archivo a cargar debe ser el mismo 
-descrito para la carga por SFTP.
+Carga y valida un archivo TXT para la categoría indicada. Los lotes aceptados pasan al [proceso por lotes](procesamiento.md), que se ejecuta cada cuatro horas.
 
-![tabla](../assets/CargaArchivoClientes.png)
+## Acceso
 
-> <span style="color:blue">POST</span> https://monitoreo.forcesos.com/api_corporate/public/api/clients/batch
+`POST /api_corporate/public/api/clients/batch`
 
-#### Ejemplos:
-__Curl__
-```bash
-curl --location --
-request POST 'https://monitoreo.forcesos.com/api_corporate/public/api/clients/batch' \ 
---header 'api-token: {token}' \ 
---form 'clients=@"/C:/FTP/test.txt"' \ 
---form 'category_id="{category_id}"' 
+Envíe el encabezado `api-token` según la [configuración de acceso](api.md#conexión-y-autenticación). Confirme el identificador de la categoría habilitada para su organización.
+
+## Prepare y envíe el archivo
+
+<a id="solicitud"></a>
+
+Para enviar un archivo, use `multipart/form-data`. El servicio también admite el contenido TXT directamente en `clients` como campo de texto de formulario o como cadena en un cuerpo `application/json` que incluya `category_id`.
+
+![Campos de la solicitud](../assets/CargaArchivoClientes.png)
+
+La imagen muestra los parámetros del envío multipart.
+
+| Campo | Tipo documentado | Obligatorio | Contenido |
+| --- | --- | --- | --- |
+| `clients` | Archivo | Sí | Archivo TXT. |
+| `category_id` | Entero | Sí | Identificador de la categoría de los clientes del archivo. |
+
+### Formato TXT para la API
+
+Use 23 campos separados por `|` en cada fila, sin encabezado. Las primeras 22 posiciones siguen el orden del [diccionario TXT](formatoArchivo.md). La posición 23 corresponde a `extraJsonData`. Si no envía datos estructurados adicionales, deje esa posición vacía y conserve el separador final. Confirme el esquema de datos adicionales con Geotrack Solutions si lo necesita.
+
+La API omite las líneas en blanco y descarta las filas con un número incorrecto de campos. Las reglas de validación pueden variar según la categoría. Si se dejan vacías las fechas, la API asigna la fecha actual para el inicio y un año después para el fin.
+
+```text
+DEMO-001|DEMO001|CED|Ana|Ejemplo|F|ana@example.com|0000000001||||Calle1|2026-01-01|2026-12-31|0||||||||
 ```
 
-__JAVA__
-```java
-OkHttpClient client = new OkHttpClient().newBuilder().build(); 
-MediaType mediaType = MediaType.parse("text/plain"); 
-RequestBody body = new MultipartBody.Builder().setType(MultipartBody.FORM) 
-.addFormDataPart("clients","/C:/FTP/test.txt", 
-RequestBody.create(MediaType.parse("application/octet-stream"), 
-new File("/C:/FTP/test.txt"))) 
-.addFormDataPart("category_id","{category_id}") 
-.build(); 
-Request request = new Request.Builder() 
-.url("https://monitoreo.forcesos.com/api_corporate/public/api/clients/batch") 
-.method("POST", body) 
-.addHeader("api-token", "{token}")
-  .build(); 
-Response response = client.newCall(request).execute();
-```
+## Verifique la recepción y la validación
 
-__PowerShell__
-```bash
-$headers = New-Object "System.Collections.Generic.Dictionary[[String],[String]]" 
-$headers.Add("api-token", "{token}") 
- 
-$multipartContent = [System.Net.Http.MultipartFormDataContent]::new() 
-$multipartFile = '/C:/FTP/test.txt' 
-$FileStream = [System.IO.FileStream]::new($multipartFile, [System.IO.FileMode]::Open) 
-$fileHeader = [System.Net.Http.Headers.ContentDispositionHeaderValue]::new("form-data") 
-$fileHeader.Name = "clients" 
-$fileHeader.FileName = "/C:/FTP/test.txt" 
-$fileContent = [System.Net.Http.StreamContent]::new($FileStream) 
-$fileContent.Headers.ContentDisposition = $fileHeader 
-$multipartContent.Add($fileContent) 
- 
-$stringHeader = [System.Net.Http.Headers.ContentDispositionHeaderValue]::new("form-data") 
-$stringHeader.Name = "category_id" 
-$stringContent = [System.Net.Http.StringContent]::new("{category_id}") 
-$stringContent.Headers.ContentDisposition = $stringHeader 
-$multipartContent.Add($stringContent) 
- 
-$body = $multipartContent 
- 
-$response = Invoke-
-RestMethod 'https://monitoreo.forcesos.com/api_corporate/public/api/clients/batch' 
-Method 'POST' -Headers $headers -Body $body 
-$response | ConvertTo-Json 
-```
+<a id="respuesta"></a>
 
-#### Respuesta
+Un lote aceptado devuelve `action: "replace"` e incluye `import_id` para seguimiento. Los campos `valid` y `failed` contienen recuentos en texto. `data` contiene los errores detectados durante la validación de las filas con 23 campos.
 
-La respuesta del servicio viene en formato JSON 
-
-#### Ejemplo de Respuesta:
-
-Si el token provisto tiene acceso a la categoría especificada, y el archivo pasa la validación de manera 
-satisfactoria se obtendrá la información de la acción a realizar para el archivo, el total de líneas 
-validadas, el id de lote y la fecha. 
+### Ejemplo de respuesta
 
 ```json
-{ 
-    "action": "replace", 
-    "total_rows": 479, 
-    "msg": "Lote validato!", 
-    "import_id": "5845", 
-    "date": "2022-08-11 20:08:15" 
+{
+  "action": "replace",
+  "valid": "Datos válidos 1",
+  "failed": "Datos no válidos 0",
+  "data": [],
+  "msg": "Lote validado correctamente",
+  "import_id": 5845,
+  "date": "2026-01-15 14:01:35"
 }
 ```
+
+### Errores y resultados parciales
+
+| Resultado | Respuesta |
+| --- | --- |
+| Falta la categoría | HTTP `400` con `msg`, `options` y `error`. |
+| Categoría ajena a la organización | El cuerpo incluye `msg` y `field_data`. |
+| Falta el archivo o campo `clients`, o falla la lectura de la carga | HTTP `422` con `msg` y `error`. |
+| Archivo vacío o sin filas con 23 campos | `action: false` con `msg` y detalles en `context`. |
+| Más del 3 % de las filas con 23 campos falla la validación de campos | `action: false` con los recuentos y el detalle de errores por fila en `data`. |
+| Hasta el 3 % de las filas con 23 campos falla la validación de campos | El servicio puede aceptar el lote con las filas válidas e incluir el detalle de las restantes en `data`. |
+| Datos adicionales rechazados | El cuerpo indica el error de datos adicionales y la fila en `row`. |
+
+Las filas descartadas por número incorrecto de campos quedan fuera del cálculo porcentual. Si el lote se acepta, compruebe la cantidad de filas válidas contra el archivo enviado, además de revisar `failed` y `data`.
+
+## Consulte el resultado final
+
+El proceso de lotes se ejecuta cada cuatro horas. Conserve `import_id` y consulte el [reporte del lote](reporteProcesamientolote.md) por el medio habilitado para su organización.
+
+## Ejemplos de envío
+
+<a id="ejemplos"></a>
+
+Use la URL asignada para su organización.
+
+<div class="api-examples">
+
+<details>
+<summary>cURL</summary>
+
+```bash
+curl --request POST 'https://monitoreo.forcesos.com/api_corporate/public/api/clients/batch' \
+  --header 'api-token: {token}' \
+  --form 'clients=@./clientes.txt' \
+  --form 'category_id={category_id}'
+```
+
+</details>
+
+<details>
+<summary>Java (OkHttp)</summary>
+
+```java
+OkHttpClient client = new OkHttpClient();
+RequestBody body = new MultipartBody.Builder()
+    .setType(MultipartBody.FORM)
+    .addFormDataPart("clients", "clientes.txt",
+        RequestBody.create(MediaType.parse("application/octet-stream"), new File("clientes.txt")))
+    .addFormDataPart("category_id", "{category_id}")
+    .build();
+Request request = new Request.Builder()
+    .url("https://monitoreo.forcesos.com/api_corporate/public/api/clients/batch")
+    .post(body)
+    .addHeader("api-token", "{token}")
+    .build();
+try (Response response = client.newCall(request).execute()) {
+    System.out.println(response.body().string());
+}
+```
+
+</details>
+
+<details>
+<summary>PowerShell 7</summary>
+
+```powershell
+$request = @{
+    Uri = "https://monitoreo.forcesos.com/api_corporate/public/api/clients/batch"
+    Method = "Post"
+    Headers = @{ "api-token" = "{token}" }
+    Form = @{
+        clients = (Get-Item -LiteralPath "./clientes.txt")
+        category_id = "{category_id}"
+    }
+}
+Invoke-RestMethod @request | ConvertTo-Json -Depth 10
+```
+
+</details>
+
+</div>

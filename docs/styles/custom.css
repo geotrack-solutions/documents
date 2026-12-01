@@ -48,3 +48,194 @@ body.dark-mode .footer-separator {
 body {
   transition: background-color 0.3s, color 0.3s;
 }
+
+/* Portada de autogestión */
+.markdown-section .forcesos-home__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.markdown-section .forcesos-home__brand img {
+  width: min(36%, 10rem);
+  height: auto;
+}
+
+.markdown-section .forcesos-home__timing,
+.markdown-section .forcesos-home__methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.markdown-section .forcesos-home__timing p {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: #edf7fc;
+  border-inline-start: 3px solid var(--theme-color);
+}
+
+.markdown-section .forcesos-home__method {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  border: 1px solid #b6cbd7;
+  border-radius: 0.5rem;
+  color: #075985;
+  text-decoration: none;
+}
+
+.markdown-section .forcesos-home__method span {
+  color: #34495e;
+  font-weight: normal;
+}
+
+.markdown-section .forcesos-home__method:hover,
+.markdown-section .forcesos-home__method:focus-visible {
+  border-color: var(--theme-color);
+  outline: 2px solid var(--theme-color);
+  outline-offset: 2px;
+  text-decoration: underline;
+}
+
+body.dark-mode .markdown-section .forcesos-home__timing p {
+  background: #122636;
+}
+
+body.dark-mode .markdown-section .forcesos-home__method span,
+body.dark-mode .markdown-section .forcesos-home__method strong,
+body.dark-mode .markdown-section .forcesos-home__timing strong {
+  color: #e1eef5;
+}
+
+/* Pestañas de ejemplos de la API */
+.markdown-section .api-examples__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background: #edf7fc;
+  border-radius: 0.55rem;
+}
+
+.markdown-section .api-examples__tabs button {
+  padding: 0.5rem 0.8rem;
+  color: #34495e;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.markdown-section .api-examples__tabs button[aria-selected="true"] {
+  color: #075985;
+  background: #fff;
+  border-color: #90c7e0;
+}
+
+.markdown-section .api-examples__tabs button:hover {
+  border-color: #90c7e0;
+}
+
+.markdown-section .api-examples__code {
+  margin-top: 0.6rem;
+  background: #f8f8f8;
+  border-radius: 0.5rem;
+}
+
+.markdown-section .api-examples__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.55rem 0;
+}
+
+.markdown-section .api-examples__actions button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid #90c7e0;
+  border-radius: 0.35rem;
+  color: #075985;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.markdown-section .api-examples__copy-icon {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+}
+
+.markdown-section .api-examples__copy-icon::before,
+.markdown-section .api-examples__copy-icon::after {
+  position: absolute;
+  width: 0.65rem;
+  height: 0.75rem;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 0.15rem;
+  background: inherit;
+  content: '';
+}
+
+.markdown-section .api-examples__copy-icon::before {
+  inset: 0 auto auto 0;
+}
+
+.markdown-section .api-examples__copy-icon::after {
+  inset: auto 0 0 auto;
+  background: #fff;
+}
+
+.markdown-section .api-examples__actions button:hover {
+  background: #edf7fc;
+}
+
+.markdown-section .api-examples__tabs button:focus-visible,
+.markdown-section .api-examples__actions button:focus-visible,
+.markdown-section .api-examples [role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--theme-color);
+  outline-offset: 2px;
+}
+
+.markdown-section .api-examples [role="tabpanel"] pre {
+  margin-top: 0;
+  overflow-x: auto;
+}
+
+body.dark-mode .markdown-section .api-examples__tabs {
+  background: #122636;
+}
+
+body.dark-mode .markdown-section .api-examples__tabs button {
+  color: #e1eef5;
+}
+
+body.dark-mode .markdown-section .api-examples__tabs button[aria-selected="true"] {
+  color: #fff;
+  background: #163e55;
+}
+
+body.dark-mode .markdown-section .api-examples__actions button {
+  color: #e1eef5;
+  background: #122636;
+}
+
+body.dark-mode .markdown-section .api-examples__code,
+body.dark-mode .markdown-section .api-examples__copy-icon::after {
+  background: #1e1e1e;
+}
+
+body.dark-mode .markdown-section .api-examples__actions button:hover {
+  background: #163e55;
+}

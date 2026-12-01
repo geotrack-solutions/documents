@@ -1,57 +1,31 @@
-### Procesamiento de Datos Vía Correo Electrónico
+# Procesamiento de datos vía correo electrónico
 
-Se dispone de un servicio de recepción de datos por correo electrónico que procesa los archivos 
-recibidos en el buzón **data@forcesos.com**.
+## Acceso
 
-Para el uso de esta vía, el cliente corporativo debe proveer el buzón de correo que utilizará para el envío 
-de los archivos de datos, la cual será incluida como dirección permitida para la recepción de datos de 
-clientes del corporativo. Si el corporativo usa otra dirección de correo, el archivo enviado será eliminado 
-sin ser procesado.
+Use el buzón remitente autorizado para su organización. El servicio descarta los archivos enviados desde direcciones sin autorización.
 
-#### Formato de archivo
+## Prepare y envíe el archivo
 
-El formato del archivo a enviar debe ser el mismo descrito en la sección *__Manejo de información vía__* 
-*__carga de archivo TXT__*, de la misma forma el nombre del archivo debe ser el mismo al descrito en la 
-sección *__Nomenclatura de nombre del archivo__*. 
+<a id="formato-de-archivo"></a>
 
-Al acceder con el usuario y claves que le han sido entregado el cliente SFTP le mostrará una ventana 
-parecida a la imagen siguiente:
+Prepare un [TXT de 22 columnas](formatoArchivo.md#ejemplo-de-registro) y envíelo como adjunto a `data@forcesos.com`. El nombre se basa en la [nomenclatura de transferencia](manejoInformacionSftp.md#nomenclatura-del-nombre-del-archivo). Confirme la variante y la acción aplicables a su organización antes de enviar el archivo.
 
-#### Procesado del archivo
+## Verifique la recepción y la validación
 
-Luego de enviar un archivo para su procesamiento, el servicio le retornará un correo informativo con 
-información sobre la validación 
+<a id="procesado-del-archivo"></a>
 
-```bash
-File received Test.txt 
+El remitente recibe un correo con el resultado de la validación. Puede incluir el recuento de filas, la acción y el identificador del proceso si el lote se incorpora a la cola.
 
-TotalRows 14203 
-ValidRows 14202 
-FailedRows 0 
-Action REPLACE 
-Ratio RATIO 
+### Manejo de errores
 
-Your data was successfully queued. process id: 5752  
-File processing time 00:00:07.722 
-```
+Si el archivo falla la validación, el remitente recibe los detalles de los errores y de las validaciones por columna.
 
-#### Manejo de errores
+![Ejemplo de notificación de errores de validación](../assets/procesamientoviacorreoerrores.png)
 
-Si el archivo recibido por el servicio de procesamiento de datos falla la validación, se le enviará un correo 
-al remitente con el detalle de las fallas encontradas y la información sobre las validaciones que se están 
-aplicando para cada columna del archivo.  
+## Consulte el resultado final
 
-![foto](../assets/procesamientoviacorreoerrores.png)
+El [proceso de lotes](procesamiento.md) se ejecuta cada cuatro horas. Consulte el [reporte del lote](reporteProcesamientolote.md) por el medio habilitado para su organización. El correo de validación informa si el archivo pasó las comprobaciones y puede indicar que quedó en cola.
 
-#### Pruebas
+## Pruebas
 
-El servicio de procesamiento de datos le permite realizar pruebas de validación de un archivo sin que se 
-afecte la base de clientes. 
-
-Al enviar en el formato del nombre del archivo el parámetro de acción T, el servicio únicamente 
-realizará la validación del archivo y enviará un correo al remitente con los resultados de este.
-
-Ejemolo:
-
-`CLIENTE1_T.TXT `
-
+La acción `T` permite validar un archivo por correo sin modificar la base de clientes y devuelve los resultados al remitente. Confirme con Geotrack Solutions la sintaxis del nombre y la disponibilidad para su organización antes de utilizarla.
