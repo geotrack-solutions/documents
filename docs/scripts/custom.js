@@ -36,9 +36,9 @@ window.$docsify.plugins.push(function(hook, vm) {
     const footerHTML = `
       <hr class="footer-separator">
       <div class="custom-footer">
-        <div>Geotrack Solutions International, SRL ® 2025</div>
+        <div>© 2026 Geotrack Solutions International, SRL</div>
         <div>ForceSOS ™</div>
-        <div>Versión del documento: 1.11</div>
+        <div>Versión del documento: 1.12</div>
       </div>
     `;
     return html + footerHTML;

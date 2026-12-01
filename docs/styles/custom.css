@@ -34,6 +34,30 @@ body.dark-mode code {
   color: #f8f8f2;
 }
 
+body.dark-mode .markdown-section table tr {
+  background-color: #131c25;
+  border-color: #526575;
+}
+
+body.dark-mode .markdown-section table tr:nth-child(even) {
+  background-color: #192633;
+}
+
+/* Algunas tablas HTML usan colores en línea. */
+body.dark-mode .markdown-section table :is(th, td) {
+  background-color: transparent !important;
+  border-color: #526575 !important;
+  color: #e5edf5 !important;
+}
+
+body.dark-mode .markdown-section table th {
+  background-color: #223447 !important;
+}
+
+body.dark-mode .markdown-section table a {
+  color: #7dd3fc !important;
+}
+
 /* Footer claro */
 body.dark-mode .custom-footer {
   color: #f5efef;            /* texto claro */
