@@ -33,6 +33,27 @@ Origen de los hallazgos: documentación del commit `dced31e`. **Resuelto** indic
 
 **Verificación transversal pendiente.** Confirmar que la revisión `e90c3ea7eb29` corresponde al entorno que consumen las organizaciones y validar el prefijo público anterior a `/api`.
 
+## Mejoras para la próxima versión
+
+**Estado:** planificación. La versión de publicación se decidirá al cerrar el alcance.
+
+La prioridad es que un cliente corporativo pueda completar su primera carga TXT y comprobar qué cambios se aplicaron. La [guía de inicio de Callbell](https://docs.callbell.eu/api/getting_started/) sirve como referencia editorial por su recorrido desde los requisitos hasta la verificación del resultado final.
+
+### Inicio rápido de cargas TXT
+
+- Ofrecer un recorrido con datos sintéticos que cubra acceso, preparación del archivo, envío, validación y consulta del reporte final.
+- Incluir dos plantillas descargables, una de 22 columnas para el formato general y otra de 23 para la API. Verificar el número de campos, los separadores finales y las fechas de ejemplo.
+- Mostrar qué evidencia recibe el cliente en cada paso y qué identificador debe conservar cuando el canal lo proporciona. Explicar que el proceso de lotes se ejecuta cada cuatro horas y que el reporte final confirma las acciones aplicadas.
+- Enlazar el recorrido desde la portada y las cuatro guías de carga. Cada guía seguirá siendo el punto de consulta para los requisitos y ejemplos de su canal.
+
+### Guía de diagnóstico
+
+- Organizarla por lo que observa el cliente: archivo rechazado, lote aceptado con filas inválidas, lote pendiente o resultado final inesperado.
+- Para cada caso, indicar qué revisar, qué evidencia guardar y qué confirmar antes de reenviar. Señalar el impacto de reenviar una carga de reemplazo.
+- Documentar cómo se accede al reporte final por canal y qué opciones de reproceso están disponibles cuando se confirmen con los responsables de operación.
+
+**Criterio de aceptación.** Una persona que integra ForceSOS por primera vez puede elegir la plantilla adecuada, preparar un archivo válido, enviarlo por su canal habilitado e identificar por separado la aceptación del lote y el resultado final. La prueba debe usar datos sintéticos y un entorno acordado.
+
 ## Commits propuestos
 
 1. `docs: restructure integration overview`
