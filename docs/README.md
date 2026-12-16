@@ -13,7 +13,7 @@ ForceSOS es la plataforma de gestión de servicios de Geotrack Solutions. Con es
 
 <div class="forcesos-home forcesos-home__timing">
   <p><strong>Activación inmediata</strong><br>Al activar a un cliente mediante una operación individual de la API REST.</p>
-  <p><strong>Procesamiento cada 4 horas</strong><br>El proceso de lotes se ejecuta cada cuatro horas para las cargas TXT, independientemente del canal de envío.</p>
+  <p><strong>Procesamiento cada 4 horas</strong><br>Las cargas TXT se procesan cada cuatro horas según la programación del servicio. En el portal, consulte el contador de próxima ejecución y el resultado en Historial.</p>
 </div>
 
 ## Elija cómo gestionar sus datos
@@ -28,7 +28,7 @@ ForceSOS es la plataforma de gestión de servicios de Geotrack Solutions. Con es
     <span>Automatice el envío de muchos registros desde su sistema y obtenga un identificador para dar seguimiento al lote.</span>
   </a>
   <a href="#/pages/manejoInfoCargaArchivo" class="forcesos-home__method">
-    <strong>Portal web · Carga TXT</strong>
+    <strong>Portal web · XLSX, XLS, CSV y TXT</strong>
     <span>Suba un archivo desde el navegador. Práctico para cargas manuales u ocasionales, sin desarrollar una integración.</span>
   </a>
   <a href="#/pages/manejoInformacionSftp" class="forcesos-home__method">
@@ -41,4 +41,4 @@ ForceSOS es la plataforma de gestión de servicios de Geotrack Solutions. Con es
   </a>
 </div>
 
-[Requisitos de acceso](pages/introduccion.md) · [Formato TXT](pages/formatoArchivo.md) · [Procesamiento y seguimiento de lotes](pages/procesamiento.md)
+[Requisitos de acceso](pages/introduccion.md) · [Formato TXT](pages/formatoArchivo.md) · [Guía del portal web](pages/manejoInfoCargaArchivo.md) · [Procesamiento y seguimiento de lotes](pages/procesamiento.md)
