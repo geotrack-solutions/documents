@@ -1,5 +1,21 @@
 # Revisión técnica de la documentación ForceSOS
 
+## Portal web: actualización aprobada en QA (16 diciembre 2026)
+
+El responsable del proyecto confirmó que los cambios del módulo Importación pasaron QA. Se actualiza la guía del portal y sus referencias de navegación, acceso, formato y seguimiento. Esta confirmación no afirma que se haya desplegado producción.
+
+Fuentes: WebAdmin codex-import-flow, backend 5d57f39 (incluye 7c36dc1/96c14cf/07f3fc2), frontend cb754818 (incluye ad8cbd97), guías SQL versionadas del batch y confirmación de QA del responsable. Las comprobaciones automatizadas previas a publicar la validación de contrato fueron 88 pruebas PHP / 730 aserciones, más regresiones JavaScript de revisión local, advertencias y exportaciones. Esas cifras son evidencia de aplicación; esta actualización documental verifica enlaces, encabezados y coherencia del contenido.
+
+- Flujo y permisos: selección por alcance, opciones activas, tipo por categoría, tres pasos y creación separada del procesamiento.
+- Archivos: XLSX/XLS/CSV/TXT, hojas información/data, encabezados y 15/22 campos del portal; no aplicar 23 campos ni umbral 3 % de API al portal.
+- Validación: fechas y vehículo ASEGURADORA, advertencias de contactos/chasis, contratos con referencias distintas rechazados en todas sus filas, chasis por vencimiento más lejano, ceros iniciales y aceptación estricta >5 % de filas rechazadas.
+- Revisión y creación: filtro/paginación local, archivo de incidencias con motivo, invalidación, confirmaciones y progreso; nueva Reemplazar sustituye pendientes de la categoría.
+- Historial: búsqueda/filtro combinados, nombres/orígenes/estados, cancelación pendiente, contador y refresco durante batch/final, disponibilidad/contenido/nombres de descargas y datos normalizados.
+
+Validación documental: 24 archivos Markdown, 97 referencias locales y 26 enlaces a encabezados comprobados sin errores; git diff --check aprobado. Se conservaron las rutas de las páginas y los encabezados enlazados previamente. No se ejecutó una nueva prueba funcional de importación ni se verificó visualmente el renderizado Docsify en esta entrega.
+
+Se conservan las reglas documentadas de otros canales, pendientes de su propia revisión. Las secciones históricas siguientes sobre la API corporativa no verifican las reglas actuales del portal. No se documentan como implementadas la limpieza automática de temporales, la advertencia de reducción de cartera, el reproceso de históricos ni la unificación de canales. Los documentos de usuario no incluyen credenciales, datos de clientes, IDs de prueba ni detalles del entorno local.
+
 ## Cotejo con el código de la API
 
 Fuente local de esta revisión: copia archivada `forcesos-api_corporate-e90c3ea7eb29.zip` (revisión `e90c3ea7eb29`). La lectura fue estática. El despliegue y los procedimientos almacenados requieren verificación aparte.

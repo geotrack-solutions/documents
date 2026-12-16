@@ -3,7 +3,7 @@
   - [Requisitos de integración](/pages/introduccion.md)
 - [API REST](/pages/api.md)
 - [Formato TXT](/pages/formatoArchivo.md)
-- Cargas TXT
+- Cargas por lotes
   - [Carga por API REST](/pages/cargaArchivoClientes.md)
   - [Carga por portal web](/pages/manejoInfoCargaArchivo.md)
   - [Transferencia por SFTP](/pages/manejoInformacionSftp.md)

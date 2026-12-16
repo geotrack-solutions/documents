@@ -1,5 +1,7 @@
 # Formato de archivo TXT
 
+> **Portal web:** use la [guía de Importación](manejoInfoCargaArchivo.md#columnas-del-portal) y sus plantillas por tipo. El portal acepta XLSX, XLS, CSV y TXT; INSTITUCION utiliza 15 columnas y ASEGURADORA 22. Sus reglas de errores, contactos y confirmación se describen en esa guía. La tabla general siguiente no sustituye esas reglas.
+
 Incluya un registro por línea y 22 columnas en el orden indicado. Use la barra vertical (`|`) como separador y consérvela aunque el campo esté vacío, incluidos los campos finales. Omita el encabezado. El asterisco identifica los campos obligatorios.
 
 > Para el endpoint de carga por API, use estas 22 posiciones y añada la posición 23 descrita en el [formato TXT para la API](cargaArchivoClientes.md#formato-txt-para-la-api). Los ejemplos de esta página muestran el formato general de 22 columnas.
