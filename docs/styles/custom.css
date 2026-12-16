@@ -109,6 +109,7 @@ body {
   border-radius: 0.5rem;
   color: #075985;
   text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .markdown-section .forcesos-home__method span {
@@ -118,6 +119,8 @@ body {
 
 .markdown-section .forcesos-home__method:hover,
 .markdown-section .forcesos-home__method:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(7, 89, 133, 0.16), 0 2px 6px rgba(7, 89, 133, 0.1);
   border-color: var(--theme-color);
   outline: 2px solid var(--theme-color);
   outline-offset: 2px;
@@ -132,6 +135,24 @@ body.dark-mode .markdown-section .forcesos-home__method span,
 body.dark-mode .markdown-section .forcesos-home__method strong,
 body.dark-mode .markdown-section .forcesos-home__timing strong {
   color: #e1eef5;
+}
+
+/* Keep card elevation visible in dark mode without changing surrounding layout. */
+body.dark-mode .markdown-section .forcesos-home__method:hover,
+body.dark-mode .markdown-section .forcesos-home__method:focus-visible {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Reduced motion keeps the shadow/focus feedback without moving the card. */
+@media (prefers-reduced-motion: reduce) {
+  .markdown-section .forcesos-home__method {
+    transition: none;
+  }
+
+  .markdown-section .forcesos-home__method:hover,
+  .markdown-section .forcesos-home__method:focus-visible {
+    transform: none;
+  }
 }
 
 /* Pestañas de ejemplos de la API */
